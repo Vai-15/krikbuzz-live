@@ -1,0 +1,23 @@
+"$schema" = "https://open-api.netlify.com/netlify.schema.json"
+
+# Netlify serves only the static frontend in web/. The FastAPI backend (app.py)
+# needs a host that runs Python servers; see "Container" in the README.
+[build]
+  command = "echo 'Static frontend: nothing to build'"
+  publish = "web"
+
+[build.environment]
+  # A public API URL and a model name, both documented in this repo. They are not
+  # secrets. LLM_API_KEY is deliberately not listed, so it is still scanned for.
+  SECRETS_SCAN_OMIT_KEYS = "LLM_BASE_URL,LLM_MODEL"
+
+# Same asset paths that app.py serves.
+[[redirects]]
+  from = "/static/*"
+  to = "/:splat"
+  status = 200
+
+[[redirects]]
+  from = "/favicon.ico"
+  to = "/icon.svg"
+  status = 200
