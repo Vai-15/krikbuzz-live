@@ -9,6 +9,7 @@ from unittest.mock import patch
 test_dir = tempfile.TemporaryDirectory()
 os.environ["KRIBBUZZ_DATA_DIR"] = test_dir.name
 os.environ["DISABLE_SIMULATOR"] = "1"
+os.environ["KRIBBUZZ_DISABLE_DOTENV"] = "1"
 os.environ["ADMIN_EMAIL"] = "admin@example.test"
 os.environ["ADMIN_PASSWORD"] = "test-admin-password"
 os.environ.pop("LLM_API_KEY", None)

@@ -20,6 +20,7 @@ def run():
             sock.bind(("127.0.0.1", 0))
             port = sock.getsockname()[1]
         env = {**os.environ, "KRIBBUZZ_DATA_DIR": data, "DISABLE_SIMULATOR": "1",
+               "KRIBBUZZ_DISABLE_DOTENV": "1",
                "ADMIN_EMAIL": "admin@example.test", "ADMIN_PASSWORD": "test-admin-password"}
         env.pop("LLM_API_KEY", None)
         env.pop("REDIS_URL", None)

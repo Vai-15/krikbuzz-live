@@ -36,7 +36,8 @@ def run():
         raise SystemExit("Set REDIS_URL to a local test Redis instance first.")
     processes = []
     with tempfile.TemporaryDirectory(prefix="krikbuzz-redis-", ignore_cleanup_errors=True) as data:
-        env = {**os.environ, "KRIBBUZZ_DATA_DIR": data, "KRIBBUZZ_NAMESPACE": "test-" + uuid.uuid4().hex}
+        env = {**os.environ, "KRIBBUZZ_DATA_DIR": data, "KRIBBUZZ_NAMESPACE": "test-" + uuid.uuid4().hex,
+               "KRIBBUZZ_DISABLE_DOTENV": "1"}
         for key in ("LLM_API_KEY", "DISABLE_SIMULATOR", "ADMIN_EMAIL", "ADMIN_PASSWORD"):
             env.pop(key, None)
         flags = subprocess.CREATE_NO_WINDOW if os.name == "nt" else 0

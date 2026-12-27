@@ -18,6 +18,8 @@ Open [http://127.0.0.1:8000](http://127.0.0.1:8000). The demo starts with a seed
 
 The app runs without a provider using deterministic commentary, limited local chat filtering and database-backed answers. For LLM commentary, moderation and question classification, set these environment variables before starting the server.
 
+You can also edit the `.env` file beside `app.py`. Set `LLM_API_KEY` to your Groq key, save the file and restart the app. The app loads this file automatically. Variables already set in the terminal take precedence. The `.env.example` file is a shareable template.
+
 ```powershell
 $env:LLM_API_KEY = "your-provider-key"
 $env:LLM_BASE_URL = "https://api.groq.com/openai/v1"

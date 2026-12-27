@@ -12,12 +12,15 @@ from urllib.request import Request, urlopen
 
 import bcrypt
 import jwt
+from dotenv import load_dotenv
 from fastapi import FastAPI, HTTPException, Request as HttpRequest, WebSocket, WebSocketDisconnect
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
 ROOT = Path(__file__).parent
+if os.getenv("KRIBBUZZ_DISABLE_DOTENV") != "1":
+    load_dotenv(ROOT / ".env", override=False)
 DATA = Path(os.getenv("KRIBBUZZ_DATA_DIR", str(ROOT / "data")))
 DATA.mkdir(exist_ok=True)
 db = sqlite3.connect(DATA / "krikbuzz.sqlite3", check_same_thread=False)
