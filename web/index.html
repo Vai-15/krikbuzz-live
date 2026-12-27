@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123b31">
+  <link rel="manifest" href="/static/manifest.webmanifest">
+  <link rel="icon" href="/static/icon.svg" type="image/svg+xml">
+  <title>Krikbuzz Live | Match centre</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script defer src="/static/app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="nav-inner">
+      <a class="brand" href="/" aria-label="Krikbuzz Live home">
+        <span class="brand-icon" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M11 27l3-15m5 15 3-15m5 15 3-15M13 9l17-3" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/></svg></span>
+        <span>Krikbuzz <b>Live</b></span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a class="active" href="#match">Match centre</a>
+        <a href="#leaderboard">Leaderboard</a>
+        <a href="#community">Community</a>
+      </nav>
+      <button id="account" class="account"><span class="person-icon" aria-hidden="true">◎</span> Sign in</button>
+    </div>
+  </header>
+  <main id="match">
+    <section id="auth-dialog" class="card auth-inline" hidden aria-labelledby="auth-title">
+      <form id="auth-form" novalidate>
+        <div class="dialog-head"><h2 id="auth-title">Sign in</h2><button type="button" id="close-auth" aria-label="Close sign in">×</button></div>
+        <p class="muted">Join the stands to predict and chat.</p>
+        <label id="name-label" hidden>Name<input id="auth-name" autocomplete="name" maxlength="60"></label>
+        <label>Email<input id="auth-email" type="email" autocomplete="email" required></label>
+        <label>Password<input id="auth-password" type="password" autocomplete="current-password" minlength="8" required></label>
+        <p id="auth-error" role="alert"></p>
+        <button class="primary-btn" type="submit" id="auth-submit">Sign in</button>
+        <button type="button" class="text-btn" id="switch-auth">Create an account</button>
+      </form>
+    </section>
+    <div class="page-heading">
+      <div><div class="eyebrow"><span class="eyeline"></span> THE CRICKET DESK</div><h1>Live match centre</h1><p>Every ball. Every moment. All together.</p></div>
+      <div class="connection" id="connection" role="status"><i></i><span>Connecting</span></div>
+    </div>
+    <section class="hero" aria-label="Live scoreboard">
+      <div class="field-art" aria-hidden="true">
+        <svg viewBox="0 0 420 280" preserveAspectRatio="xMidYMid slice">
+          <g fill="none" stroke="currentColor" stroke-width="1">
+            <ellipse cx="280" cy="140" rx="225" ry="139" transform="rotate(-18 280 140)"/>
+            <ellipse cx="280" cy="140" rx="201" ry="120" transform="rotate(-18 280 140)"/>
+            <ellipse cx="280" cy="140" rx="178" ry="103" transform="rotate(-18 280 140)"/>
+            <ellipse cx="280" cy="140" rx="153" ry="84" transform="rotate(-18 280 140)"/>
+            <ellipse cx="280" cy="140" rx="126" ry="66" transform="rotate(-18 280 140)"/>
+            <path d="M83 76l360 138M95 44l344 137M135 10l295 123M91 115l306 128M153 268l211-252M112 231l213-220"/>
+            <path d="M245 109l31-10 22 67-31 10zM250 122l31-10m-17 48 30-10" stroke-width="2"/>
+          </g>
+        </svg>
+      </div>
+      <div class="hero-content">
+        <div class="hero-meta"><span class="live-pill"><i></i> LIVE</span><span class="meta-divider"></span><span>T20 INTERNATIONAL</span></div>
+        <div class="teams">
+          <div class="team">
+            <div class="team-name"><span class="flag india" aria-hidden="true"><span>✺</span></span><span>India</span></div>
+            <div class="team-score" id="score">—</div>
+            <div class="score-caption" id="overs">Waiting for score</div>
+          </div>
+          <div class="vs">VS</div>
+          <div class="team">
+            <div class="team-name"><span class="flag australia" aria-hidden="true"><span>✦</span></span><span>Australia</span></div>
+            <div class="team-score secondary" id="other-score">—</div>
+            <div class="score-caption" id="other-caption">Yet to bat</div>
+          </div>
+        </div>
+        <div class="hero-footer"><span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 18s6-6 6-11a6 6 0 1 0-12 0c0 5 6 11 6 11z"/><circle cx="10" cy="7" r="2"/></svg> Melbourne Cricket Ground</span><span class="rate" id="rate">RR —</span></div>
+      </div>
+    </section>
+    <div class="dashboard">
+      <div class="primary-column">
+        <section class="card feed-card" aria-labelledby="feed-title">
+          <div class="card-heading"><div><div class="section-kicker">MATCH ACTION</div><h2 id="feed-title">Ball-by-ball</h2></div><span class="live-indicator"><i></i> Live feed</span></div>
+          <div class="tabs" role="tablist" aria-label="Match information">
+            <button role="tab" aria-selected="true" id="feed-tab">Commentary</button>
+            <button role="tab" aria-selected="false" id="score-tab">Scorecard</button>
+          </div>
+          <div id="feed-panel" role="tabpanel">
+            <div class="recent"><span class="recent-label">THIS OVER</span><div id="recent-balls" class="ball-row"></div></div>
+            <div id="feed" class="feed"><p class="empty">Loading deliveries…</p></div>
+          </div>
+          <div id="score-panel" role="tabpanel" hidden></div>
+        </section>
+        <section class="card ask-card" aria-labelledby="ask-title">
+          <div class="card-heading"><div><div class="section-kicker">MATCH INTELLIGENCE</div><h2 id="ask-title">Ask the match</h2></div><span class="ask-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m12 2 2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z"/></svg></span></div>
+          <p class="muted">Get answers from the live score data.</p>
+          <div class="suggestions"><button data-question="Who is the top scorer?">Top scorer</button><button data-question="What is the run rate?">Run rate</button></div>
+          <form id="ask-form" class="input-row" novalidate><input id="question" aria-label="Ask a match question" placeholder="Ask a question…" maxlength="300" required><button class="send" type="submit" aria-label="Ask question">→</button></form>
+          <p id="answer" class="answer" role="status" hidden></p>
+        </section>
+      </div>
+      <aside class="side-column">
+        <section class="card prediction-card" aria-labelledby="prediction-title">
+          <div class="card-heading"><div><div class="section-kicker">FAN PLAY</div><h2 id="prediction-title">Predict the over</h2></div><span class="target-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></span></div>
+          <p class="muted" id="predict-desc">Predict the runs in the next over.</p>
+          <div class="choices" id="choices">
+            <button data-bucket="0-5"><strong>0–5</strong><small>runs</small></button>
+            <button data-bucket="6-10"><strong>6–10</strong><small>runs</small></button>
+            <button data-bucket="11+"><strong>11+</strong><small>runs</small></button>
+          </div>
+          <p id="predict-status" class="small-note" role="status">Choose a bucket before the over starts.</p>
+          <div id="prediction-history" aria-label="Your recent predictions"></div>
+        </section>
+        <section class="card" id="leaderboard" aria-labelledby="leader-title">
+          <div class="card-heading"><div><div class="section-kicker">FAN RANKINGS</div><h2 id="leader-title">Leaderboard</h2></div><span class="trophy-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 3h10v6a5 5 0 0 1-10 0zM7 5H3v2a5 5 0 0 0 4 5m10-7h4v2a5 5 0 0 1-4 5m-5 2v5m-5 2h10m-8-2h6"/></svg></span></div>
+          <div id="leaders"><p class="empty">No predictions yet. Be the first on the board.</p></div>
+        </section>
+        <section class="card" id="community" aria-labelledby="chat-title">
+          <div class="card-heading"><div><div class="section-kicker">THE STANDS</div><h2 id="chat-title">Fan chat</h2></div><span class="chat-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 4h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 4v-5a2 2 0 0 1-1-2V6a2 2 0 0 1 2-2zM7 9h10M7 13h7"/></svg></span></div>
+          <div id="messages" class="messages" aria-live="polite"><p class="empty">The stands are quiet. Start the conversation.</p></div>
+          <form id="chat-form" class="input-row" novalidate><input id="chat-text" aria-label="Chat message" placeholder="Write a message…" maxlength="300" required><button class="send" type="submit" aria-label="Send message">→</button></form>
+          <p id="chat-status" class="small-note" role="status"></p>
+        </section>
+      </aside>
+    </div>
+    <footer>Krikbuzz Live <span>·</span> Live demo match centre</footer>
+  </main>
+</body>
+</html>
