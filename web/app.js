@@ -6,13 +6,22 @@ const deliveries = [];
 const bySeq = new Map();
 let predictionKey = '', selectedBucket = '', authMode = 'login', pendingAction = null;
 let predictionSubmitting = false;
+let pendingView = 'match';
 const api = async (path, body, authenticated = false) => {
   const headers = {};
   if (body !== undefined) headers['Content-Type'] = 'application/json';
   if (authenticated && auth) headers.Authorization = 'Bearer ' + auth.token;
-  const response = await fetch('/api/' + path, {method: body === undefined ? 'GET' : 'POST', headers, body: body === undefined ? undefined : JSON.stringify(body)});
-  const data = await response.json();
-  if (!response.ok) throw new Error(typeof data.detail === 'string' ? data.detail : 'Request failed. Please try again.');
+  let response, data;
+  try {
+    response = await fetch('/api/' + path, {method: body === undefined ? 'GET' : 'POST', headers, body: body === undefined ? undefined : JSON.stringify(body)});
+    data = await response.json();
+  } catch {
+    throw new Error('The match service is unavailable right now. Please try again later.');
+  }
+  if (!response.ok) {
+    if (response.status >= 500) throw new Error('The match service is unavailable right now. Please try again later.');
+    throw new Error(typeof data.detail === 'string' ? data.detail : 'Request failed. Please try again.');
+  }
   return data;
 };
 function el(tag, cls, text) {
@@ -183,11 +192,45 @@ function connect() {
 function accountLabel() {
   $('account').replaceChildren(el('span','person-icon','◎'),document.createTextNode(auth ? auth.user.name : 'Sign in'));
 }
+const viewTitles = {match:'Live match centre',predictions:'Fan predictions',leaderboard:'Leaderboard',community:'Fan community',ask:'Ask the match',account:'Your account'};
+function prepareViews() {
+  const main = document.querySelector('main');
+  const dashboard = document.querySelector('.dashboard');
+  const panels = {
+    match: [document.querySelector('.hero'),document.querySelector('.feed-card')],
+    predictions: [document.querySelector('.prediction-card')],
+    leaderboard: [$('leaderboard')],
+    community: [$('community')],
+    ask: [document.querySelector('.ask-card')],
+    account: [$('auth-dialog')]
+  };
+  $('auth-dialog').hidden = false;
+  for (const [name,nodes] of Object.entries(panels)) {
+    const view = el('div','page-view');
+    view.id = 'view-' + name;
+    view.append(...nodes);
+    main.insertBefore(view, dashboard);
+  }
+  dashboard.remove();
+}
+function showView(name) {
+  if (!viewTitles[name]) name = 'match';
+  if (location.hash !== '#' + name) location.hash = name;
+  document.querySelectorAll('.page-view').forEach(view => view.hidden = view.id !== 'view-' + name);
+  document.querySelectorAll('nav a').forEach(a => {
+    const active = a.getAttribute('href') === '#' + name;
+    a.classList.toggle('active',active);
+    if (active) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current');
+  });
+  document.querySelector('.page-heading h1').textContent = viewTitles[name];
+  document.querySelector('.page-heading p').textContent = name === 'match' ? 'Every ball. Every moment. All together.' : 'Krikbuzz Live · Match centre';
+}
+window.addEventListener('hashchange', () => showView(location.hash.slice(1)));
 function openAuth(action) {
+  pendingView = viewTitles[location.hash.slice(1)] && location.hash !== '#account' ? location.hash.slice(1) : 'match';
   pendingAction = action || null;
   $('auth-error').textContent = '';
-  $('auth-dialog').hidden = false;
-  $('auth-dialog').scrollIntoView({block:'start'});
+  showView('account');
   $('auth-email').focus();
 }
 function setAuthMode() {
@@ -207,7 +250,7 @@ $('account').onclick = () => {
     $('chat-status').textContent = 'Signed out.';
   } else openAuth();
 };
-$('close-auth').onclick = () => { $('auth-dialog').hidden = true; pendingAction = null; };
+$('close-auth').onclick = () => { pendingAction = null; location.hash = 'match'; };
 $('switch-auth').onclick = () => { authMode = authMode === 'login' ? 'signup' : 'login'; setAuthMode(); $('auth-error').textContent = ''; };
 $('auth-form').onsubmit = async e => {
   e.preventDefault();
@@ -218,7 +261,8 @@ $('auth-form').onsubmit = async e => {
   try {
     auth = await api('auth/' + authMode,{email:$('auth-email').value,password:$('auth-password').value,name:$('auth-name').value});
     localStorage.setItem('krikbuzz-auth',JSON.stringify(auth));
-    accountLabel(); $('auth-dialog').hidden = true; $('auth-form').reset();
+    accountLabel(); $('auth-form').reset();
+    location.hash = pendingAction ? pendingView : 'match';
     refreshMyPredictions();
     const action = pendingAction; pendingAction = null;
     if (action) action();
@@ -281,4 +325,5 @@ try {
 } catch {}
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});
 api('matches/demo/chat').then(d => d.messages.forEach(addMessage)).catch(() => {});
+prepareViews(); showView(location.hash.slice(1));
 accountLabel(); setAuthMode(); connect();

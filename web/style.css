@@ -126,3 +126,66 @@ dialog label[hidden]{display:none}
 @media(max-width:850px){.nav-inner{gap:25px;padding:0 20px}nav{gap:17px}main{padding:25px 20px 0}.dashboard{grid-template-columns:minmax(0,1.4fr) minmax(265px,1fr);gap:13px}.card{padding:16px}.field-art{width:34%}.teams{gap:16px}.team{min-width:130px}}
 @media(max-width:680px){.nav-inner{height:60px;padding:0 14px;gap:8px;flex-wrap:wrap}.brand{font-size:21px}.brand-icon{width:34px;height:34px}.brand-icon svg{width:30px}nav{display:none}.account{padding:7px 10px}main{padding:20px 12px 0}.page-heading{align-items:flex-start;gap:8px;margin-bottom:16px}.page-heading p{font-size:13px}.connection{padding:6px 8px;font-size:10px;margin-top:5px}.eyebrow{font-size:9px}h1{letter-spacing:-1.8px}.hero{border-radius:16px}.hero-content{padding:16px 16px 13px}.field-art{width:30%;opacity:.13}.teams{gap:10px;margin:18px 0;justify-content:space-between}.team{min-width:0}.team-name{font-size:15px;gap:6px}.flag{width:23px;height:23px}.team-score{font-size:40px;letter-spacing:-2px}.score-caption,.hero-footer{font-size:11px}.vs{width:24px;height:24px;font-size:9px}.hero-footer{gap:8px}.rate{padding-left:8px}.dashboard{grid-template-columns:1fr;margin-top:14px}.primary-column,.side-column{gap:12px}.card{border-radius:14px;padding:16px}.delivery{grid-template-columns:38px 30px minmax(0,1fr);gap:8px}.delivery p{font-size:13px}.ball{width:28px;height:28px}.recent{gap:9px}.ball-row{gap:4px}h2{font-size:22px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+.page-view[hidden]{display:none!important}
+.page-view{display:flex;flex-direction:column;gap:20px;max-width:900px}
+#view-predictions,#view-leaderboard,#view-community,#view-ask{max-width:680px}
+#view-account{max-width:460px}
+.auth-inline{width:100%;max-width:none;margin:0;padding:28px}
+.auth-inline input{min-height:43px}
+@media(max-width:680px){
+  .nav-inner{height:auto;min-height:60px;padding-top:10px}
+  .nav-inner nav{display:flex;order:3;width:100%;overflow-x:auto;gap:20px;min-height:38px}
+  .nav-inner nav a{white-space:nowrap;font-size:13px}
+  .page-view{gap:12px}
+  .auth-inline{padding:18px}
+}
+
+/* Shared page alignment and responsive sizing */
+body{min-width:0}
+.nav-inner,main{width:100%;padding-inline:clamp(16px,3.5vw,48px)}
+.nav-inner{gap:clamp(16px,3vw,48px)}
+.brand,.account{flex-shrink:0}
+.nav-inner nav{gap:clamp(12px,2vw,30px);min-width:0}
+.page-heading{width:100%;gap:16px;flex-wrap:wrap}
+.page-heading>div:first-child{min-width:0}
+.page-view{width:100%;max-width:none;gap:clamp(12px,2vw,24px)}
+#view-match{max-width:1120px;margin-inline:auto}
+#view-predictions,#view-leaderboard,#view-community,#view-ask{max-width:760px;margin-inline:auto}
+#view-account{max-width:480px;margin-inline:auto}
+.hero-content{padding:clamp(18px,3vw,34px)}
+.teams{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;max-width:720px;gap:clamp(12px,3vw,36px)}
+.team{min-width:0}
+.team-score{font-size:clamp(34px,5vw,66px);overflow-wrap:anywhere}
+.hero-footer{flex-wrap:wrap}
+.card{padding:clamp(16px,2.6vw,28px)}
+.card-heading>div{min-width:0}
+.feed,.messages,.stat-row,.leader-row{min-width:0;overflow-wrap:anywhere}
+.input-row .send{min-height:42px}
+.auth-inline{padding:clamp(18px,3vw,30px)}
+@media(min-width:681px) and (max-width:900px){
+  .nav-inner{height:auto;min-height:64px;flex-wrap:wrap;padding-top:10px;gap:8px 20px}
+  .nav-inner nav{order:3;width:100%;min-height:40px;overflow-x:auto}
+  .nav-inner nav a{white-space:nowrap}
+  main{padding-top:24px}
+}
+@media(max-width:680px){
+  .nav-inner{height:auto;padding:10px 16px 0;gap:8px 12px}
+  .nav-inner nav{gap:18px;min-height:40px;scrollbar-width:thin}
+  main{padding:20px 16px 0}
+  .page-heading{gap:8px;margin-bottom:16px}
+  .page-heading h1{font-size:clamp(28px,7vw,38px);letter-spacing:-1.5px}
+  .teams{gap:8px;margin:18px 0}
+  .team-name{flex-wrap:wrap;gap:6px;font-size:clamp(13px,3.7vw,17px)}
+  .team-score{font-size:clamp(28px,9vw,42px);letter-spacing:-1.8px}
+  .score-caption{font-size:11px;overflow-wrap:anywhere}
+  .field-art{width:28%}
+  .delivery{grid-template-columns:36px 28px minmax(0,1fr);gap:8px}
+  .card-heading{flex-wrap:wrap}
+}
+@media(max-width:360px){
+  main{padding-inline:12px}
+  .nav-inner{padding-inline:12px}
+  .hero-content{padding:14px}
+  .hero-footer{gap:8px}
+  .rate{padding-left:8px}
+}
